@@ -1,0 +1,77 @@
+/* style.css - versión corregida */
+:root{
+  --bg:#0f1724;
+  --card:#0b1220;
+  --accent:#00b894;
+  --muted: #9aa4b2;
+  --glass: rgba(255,255,255,0.03);
+  --max-width:1200px;
+  --radius:12px;
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background: linear-gradient(180deg,#071025 0%, #07162a 60%);
+  color:#e6eef6;
+  min-height:100vh;
+}
+.container{max-width:var(--max-width);margin:0 auto;padding:18px;}
+.header{padding:14px 0;border-bottom:1px solid rgba(255,255,255,0.03);background:transparent}
+.header-inner{display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;gap:12px;align-items:center}
+.logo{width:52px;height:52px;border-radius:8px;background:linear-gradient(135deg,var(--accent),#0066ff);display:block}
+.brand h1{margin:0;font-size:20px;letter-spacing:0.6px}
+.tag{margin:0;font-size:12px;color:var(--muted)}
+
+.nav{display:flex;align-items:center;gap:10px}
+.btn{padding:8px 12px;border-radius:9px;border:0;background:var(--glass);color:inherit;cursor:pointer;font-weight:600}
+.btn-outline{border:1px solid rgba(255,255,255,0.06);background:transparent}
+.btn-primary{background:linear-gradient(90deg,var(--accent),#0066ff);box-shadow:0 6px 18px rgba(0,0,0,0.6);color:#001;display:inline-block}
+.btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.03)}
+
+.main-grid{display:grid;grid-template-columns:1fr 360px;gap:20px;padding:22px 0;align-items:start}
+.matches-card, .coupon-card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:16px;border-radius:12px;box-shadow:0 8px 30px rgba(2,6,23,0.6);}
+.card-header h2{margin:0 0 2px 0}
+.muted{color:var(--muted);font-size:13px;margin:0}
+
+.matches-list{display:grid;gap:12px;margin-top:12px}
+.match{display:flex;justify-content:space-between;align-items:center;padding:12px;border-radius:10px;background:linear-gradient(90deg, rgba(255,255,255,0.01), rgba(255,255,255,0.006));border:1px solid rgba(255,255,255,0.02)}
+.match .match-info{display:flex;gap:12px;align-items:center}
+.team{font-weight:700}
+.odds-group{display:flex;gap:8px;align-items:center}
+.odd{min-width:64px;text-align:center;font-weight:700;padding:6px;border-radius:8px;background:rgba(255,255,255,0.02)}
+
+.add-btn{padding:6px 10px;border-radius:8px;background:transparent;border:1px solid rgba(255,255,255,0.04);cursor:pointer}
+
+.coupon-list{min-height:120px;max-height:420px;overflow:auto;padding:8px}
+.coupon-item{display:flex;justify-content:space-between;align-items:center;padding:8px;border-radius:8px;background:rgba(255,255,255,0.012);margin-bottom:8px}
+.coupon-controls{padding-top:12px;display:flex;flex-direction:column;gap:10px}
+.coupon-controls input{width:120px;padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit}
+
+.totals{display:flex;justify-content:space-between;gap:12px}
+.totals div{flex:1;text-align:center}
+.empty{color:var(--muted);font-size:14px;text-align:center;padding:18px}
+
+.modal{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg, rgba(2,6,23,0.6), rgba(2,6,23,0.8));z-index:40}
+.modal-panel{width:420px;background:linear-gradient(180deg,#071427,#091827);padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.03);box-shadow:0 30px 60px rgba(2,6,23,0.7);position:relative}
+.modal-close{position:absolute;right:14px;top:10px;background:transparent;border:0;color:var(--muted);font-size:20px;cursor:pointer}
+
+.auth-tabs{display:flex;gap:6px;margin-bottom:12px}
+.tab{flex:1;padding:8px;border-radius:8px;background:transparent;border:1px solid rgba(255,255,255,0.02);cursor:pointer}
+.tab.active{background:linear-gradient(90deg,var(--accent),#0066ff);color:#001;font-weight:700}
+
+.tab-panel label{display:block;margin-bottom:8px;font-size:13px}
+.tab-panel input{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit}
+
+.footer{padding:18px;border-top:1px solid rgba(255,255,255,0.02);margin-top:28px;text-align:center;color:var(--muted)}
+
+/* toast */
+.toast{position:fixed;right:18px;bottom:18px;background:rgba(0,0,0,0.7);padding:10px 14px;border-radius:8px;color:#fff;z-index:60;box-shadow:0 6px 20px rgba(0,0,0,0.6)}
+
+/* responsive */
+@media (max-width:900px){
+  .main-grid{grid-template-columns:1fr; padding:12px;}
+  .coupon-card{order: -1;margin-bottom:12px}
+}
+.hidden{display:none}

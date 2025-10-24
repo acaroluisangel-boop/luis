@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Bet7</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <div class="brand">
+        <img src="logo.svg" alt="Logo" class="logo">
+        <div>
+          <h1>Bet7</h1>
+          <p class="tag">Apuestas deportivas</p>
+        </div>
+      </div>
+      <nav class="nav">
+        <button id="btn-login" class="btn btn-outline">Iniciar sesión / Registrar</button>
+        <div id="user-area" class="user-area hidden">
+          <span id="user-welcome"></span>
+          <button id="btn-logout" class="btn btn-ghost">Cerrar sesión</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-grid">
+    <section class="matches-card">
+      <div class="card-header">
+        <h2>Partidos disponibles</h2>
+        <p class="muted">Selecciona los partidos para añadirlos a tu cupón</p>
+      </div>
+      <div id="matches" class="matches-list" aria-live="polite">
+        <!-- Matches injected by JS -->
+      </div>
+    </section>
+
+    <aside class="coupon-card">
+      <div class="card-header">
+        <h2>Mi Cupón</h2>
+        <p class="muted">Partidos seleccionados</p>
+      </div>
+      <div id="coupon" class="coupon-list empty" aria-live="polite">
+        <p class="muted">No has añadido partidos — añade desde la lista</p>
+      </div>
+
+      <div class="coupon-controls">
+        <label>Stake (S/.): <input id="stake" type="number" min="0" value="10"></label>
+        <div class="totals">
+          <div><small>Cuota combinada</small><strong id="combined-odds">-</strong></div>
+          <div><small>Retorno potencial</small><strong id="potential-return">-</strong></div>
+        </div>
+        <div style="display:flex;gap:8px">
+          <button id="place-bet" class="btn btn-primary" disabled>Realizar apuesta</button>
+          <button id="clear-coupon" class="btn btn-outline">Limpiar cupón</button>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Login/Register Modal -->
+  <div id="auth-modal" class="modal hidden" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-panel">
+      <button class="modal-close" id="close-modal" aria-label="Cerrar">&times;</button>
+      <div class="auth-tabs" role="tablist">
+        <button class="tab active" data-tab="login" role="tab" aria-selected="true">Iniciar sesión</button>
+        <button class="tab" data-tab="register" role="tab" aria-selected="false">Registrar</button>
+      </div>
+      <div id="tab-login" class="tab-panel">
+        <form id="form-login">
+          <label>Email<input type="email" id="login-email" required></label>
+          <label>Contraseña<input type="password" id="login-password" required></label>
+          <button class="btn btn-primary" type="submit">Entrar</button>
+        </form>
+      </div>
+      <div id="tab-register" class="tab-panel hidden">
+        <form id="form-register">
+          <label>Nombre completo<input type="text" id="reg-name" required></label>
+          <label>Email<input type="email" id="reg-email" required></label>
+          <label>Contraseña<input type="password" id="reg-password" required></label>
+          <button class="btn btn-primary" type="submit">Crear cuenta</button>
+        </form>
+      </div>
+      <div id="auth-feedback" class="muted" style="margin-top:10px"></div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <small>Derechos reservados 2025.</small>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
