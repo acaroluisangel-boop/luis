@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Registro - Proyecto Web</title>
+  <link rel="stylesheet" href="registro.css" />
+</head>
+
+<body>
+  <main class="page">
+    <section class="card" aria-labelledby="titulo">
+      <header class="card__header">
+        <h1 id="titulo" class="card__title">Formulario de Registro</h1>
+        <p class="card__subtitle">Complete los datos solicitados para el registro.</p>
+      </header>
+
+      <!--
+        Nota:
+        - Si tu profesor pide “remitir lo pedido”, normalmente basta con capturas (HTML + CSS + vista).
+        - Si más adelante lo conectas a backend, cambia action/method a tu endpoint.
+      -->
+      <form class="form" action="#" method="post" autocomplete="on" novalidate>
+
+        <div class="grid">
+          <!-- Nombre -->
+          <div class="field">
+            <label for="nombre" class="field__label">Nombre <span class="req">*</span></label>
+            <input
+              id="nombre"
+              name="nombre"
+              class="field__control"
+              type="text"
+              placeholder="Ej.: Luis Angel"
+              required
+              minlength="3"
+            />
+            <small class="field__hint">Ingrese su nombre completo.</small>
+          </div>
+
+          <!-- Cargo -->
+          <div class="field">
+            <label for="cargo" class="field__label">Cargo <span class="req">*</span></label>
+            <input
+              id="cargo"
+              name="cargo"
+              class="field__control"
+              type="text"
+              placeholder="Ej.: Estudiante / Administrador / Analista"
+              required
+            />
+            <small class="field__hint">Ej.: Estudiante, Supervisor, Asistente, etc.</small>
+          </div>
+
+          <!-- Domicilio -->
+          <div class="field field--full">
+            <label for="domicilio" class="field__label">Domicilio <span class="req">*</span></label>
+            <input
+              id="domicilio"
+              name="domicilio"
+              class="field__control"
+              type="text"
+              placeholder="Ej.: Av. Principal 123, Lima"
+              required
+            />
+            <small class="field__hint">Dirección actual.</small>
+          </div>
+
+          <!-- Fecha de nacimiento (control Fecha) -->
+          <div class="field">
+            <label for="fecha_nacimiento" class="field__label">Fecha de nacimiento <span class="req">*</span></label>
+            <input
+              id="fecha_nacimiento"
+              name="fecha_nacimiento"
+              class="field__control"
+              type="date"
+              required
+            />
+            <small class="field__hint">Seleccione su fecha de nacimiento.</small>
+          </div>
+
+          <!-- Email -->
+          <div class="field">
+            <label for="email" class="field__label">E-mail <span class="req">*</span></label>
+            <input
+              id="email"
+              name="email"
+              class="field__control"
+              type="email"
+              placeholder="ejemplo@correo.com"
+              required
+            />
+            <small class="field__hint">Use un correo válido.</small>
+          </div>
+
+          <!-- Área -->
+          <div class="field field--full">
+            <label for="area" class="field__label">Área <span class="req">*</span></label>
+            <select id="area" name="area" class="field__control" required>
+              <option value="" selected disabled>Seleccione un área</option>
+              <option value="sistemas">Sistemas</option>
+              <option value="administracion">Administración</option>
+              <option value="marketing">Marketing</option>
+              <option value="contabilidad">Contabilidad</option>
+              <option value="otro">Otro</option>
+            </select>
+            <small class="field__hint">Seleccione el área correspondiente.</small>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="reset" class="btn btn--ghost">Limpiar</button>
+          <button type="submit" class="btn btn--primary">Registrar</button>
+        </div>
+
+        <p class="footnote">
+          <span class="req">*</span> Campos obligatorios.
+        </p>
+      </form>
+    </section>
+  </main>
+</body>
+</html>
